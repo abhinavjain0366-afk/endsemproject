@@ -20,10 +20,10 @@ const PHOTO_HINT = "JPG, PNG or WebP, up to 5 MB. It is cropped to a square.";
 const PHOTO_SIZE = 400;       // saved photo is 400 x 400 pixels
 const PHOTO_MAX_BYTES = 5 * 1024 * 1024;
 
-// The chosen photo, stored as a small image string
+
 let photoData = "";
 
-// ---------- Helpers ----------
+
 
 function readForm() {
     const data = {};
@@ -41,7 +41,7 @@ function fillForm(data) {
     setPhoto(data.photo || "");
 }
 
-// ---------- Photo upload ----------
+
 
 function setPhoto(dataUrl) {
     photoData = dataUrl;
@@ -62,7 +62,7 @@ function showPhotoMessage(text, isError) {
     photoMessage.classList.toggle("photo-error", isError);
 }
 
-// Crop to a centred square and shrink, so it fits in browser storage
+
 function resizeImage(file, callback) {
     const reader = new FileReader();
     reader.onerror = function () { callback(""); };
@@ -116,18 +116,17 @@ removePhoto.addEventListener("click", function () {
     showPhotoMessage(PHOTO_HINT, false);
 });
 
-// Clearing the form for a new portfolio also clears the photo
 form.addEventListener("reset", function () {
     setPhoto("");
     showPhotoMessage(PHOTO_HINT, false);
 });
 
-// Show or hide an element
+
 function toggle(element, visible) {
     element.style.display = visible ? "" : "none";
 }
 
-// Only allow http and https links
+
 function safeUrl(value) {
     try {
         const url = new URL(value);
@@ -137,7 +136,7 @@ function safeUrl(value) {
     }
 }
 
-// Get the saved portfolio, or null if there is none
+
 function getSaved() {
     try {
         const saved = localStorage.getItem(STORAGE_KEY);
@@ -148,7 +147,7 @@ function getSaved() {
     }
 }
 
-// Show the "you have a saved portfolio" banner on the form
+
 function updateBanner() {
     const saved = getSaved();
     if (saved) {
@@ -157,7 +156,7 @@ function updateBanner() {
     toggle(savedBanner, saved !== null);
 }
 
-// Clear the form and go to it, ready for a new portfolio
+
 function startNew() {
     form.reset();
     toggle(portfolioSection, false);
@@ -167,10 +166,9 @@ function startNew() {
     document.getElementById("name").focus();
 }
 
-// ---------- Show the portfolio ----------
+
 
 function renderPortfolio(data) {
-    // Name, and photo or initials
     document.getElementById("showName").textContent = data.name;
     const avatar = document.getElementById("showInitials");
     avatar.textContent = "";
@@ -188,17 +186,16 @@ function renderPortfolio(data) {
         .join("");
     }
 
-    // About
+
     const about = document.getElementById("showAbout");
     about.textContent = data.about;
     toggle(about.parentElement, data.about !== "");
 
-    // Education
     const education = document.getElementById("showEducation");
     education.textContent = data.education;
     toggle(education.parentElement, data.education !== "");
 
-    // Skills, shown as chips
+    
     const skills = document.getElementById("showSkills");
     skills.textContent = "";
     const skillList = data.skills
@@ -213,7 +210,7 @@ function renderPortfolio(data) {
     });
     toggle(skills.parentElement, skillList.length > 0);
 
-    // Projects
+    
     const project1 = document.getElementById("showProject1");
     const project2 = document.getElementById("showProject2");
     project1.textContent = data.project1;
@@ -222,7 +219,7 @@ function renderPortfolio(data) {
     toggle(project2, data.project2 !== "");
     toggle(project1.parentElement, data.project1 !== "" || data.project2 !== "");
 
-    // Contact: email (as a mailto link)
+    
     const email = document.getElementById("showEmail");
     email.textContent = "Email: ";
     const emailLink = document.createElement("a");
@@ -230,12 +227,12 @@ function renderPortfolio(data) {
     emailLink.textContent = data.email;
     email.appendChild(emailLink);
 
-    // Contact: phone
+    
     const phone = document.getElementById("showPhone");
     phone.textContent = data.phone ? "Phone: " + data.phone : "";
     toggle(phone, data.phone !== "");
 
-    // Contact: LinkedIn
+    
     const linkedin = document.getElementById("showLinkedin");
     const linkedinUrl = safeUrl(data.linkedin);
     if (linkedinUrl) {
@@ -246,7 +243,7 @@ function renderPortfolio(data) {
     }
     toggle(linkedin, linkedinUrl !== "");
 
-    // Contact: GitHub
+    
     const github = document.getElementById("showGithub");
     const githubUrl = safeUrl(data.github);
     if (githubUrl) {
@@ -258,15 +255,15 @@ function renderPortfolio(data) {
     toggle(github, githubUrl !== "");
     toggle(linkedin.parentElement, linkedinUrl !== "" || githubUrl !== "");
 
-    // Swap the form for the portfolio
+    
     toggle(formSection, false);
     toggle(portfolioSection, true);
     window.scrollTo({ top: 0 });
 }
 
-// ---------- Buttons ----------
 
-// Add a button to go back and edit
+
+
 const editButton = document.createElement("button");
 editButton.type = "button";
 editButton.id = "editButton";
@@ -279,7 +276,7 @@ saveButton.parentNode.insertBefore(buttonRow, saveButton);
 buttonRow.appendChild(saveButton);
 buttonRow.appendChild(editButton);
 
-// Add a button to start a new portfolio
+
 const newButton = document.createElement("button");
 newButton.type = "button";
 newButton.id = "newButton";
@@ -322,7 +319,7 @@ saveButton.addEventListener("click", function () {
     }, 1500);
 });
 
-// ---------- On page load ----------
 
-// Show the form, with a banner if a portfolio was saved earlier
+
+
 updateBanner();
